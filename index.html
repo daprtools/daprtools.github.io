@@ -375,9 +375,9 @@
   <section id="yaml-export" class="section section-dark">
     <div class="container">
       <div class="section-header">
-        <span class="section-eyebrow">Acceleo Code Generation</span>
+        <span class="section-eyebrow">Automated YAML Generation</span>
         <h2>Actual YAML Output Generated from Your Model</h2>
-        <p>Every artifact below is generated directly by Dapr Designer's Acceleo templates (<code>io.daprtools.generate</code>) from a modeled architecture.</p>
+        <p>Every artifact below is exported directly from a visually modeled Dapr Designer architecture.</p>
       </div>
 
       <div class="code-showcase">
@@ -394,7 +394,7 @@
 
         <div class="code-panel active" id="tab-multiapp">
           <div class="code-meta">
-            <span>Template: <code>generateMainAppLocal.mtl</code></span>
+            <span><strong>Multi-App Run File</strong></span>
             <span>Multi-app local run configuration for an Environment block</span>
           </div>
           <pre>version: 1
@@ -417,7 +417,7 @@ apps:
 
         <div class="code-panel" id="tab-appconfig">
           <div class="code-meta">
-            <span>Template: <code>generateApp.mtl</code></span>
+            <span><strong>App Configuration</strong></span>
             <span>App Configuration with Access Control, API Allowlist, Logging, Metrics &amp; Tracing</span>
           </div>
           <pre>apiVersion: dapr.io/v1alpha1
@@ -440,7 +440,7 @@ spec:
 
         <div class="code-panel" id="tab-component">
           <div class="code-meta">
-            <span>Template: <code>generateComponent.mtl</code></span>
+            <span><strong>Component Manifest</strong></span>
             <span>Component manifest with SecretStore auth, secretKeyRef, and app scopes</span>
           </div>
           <pre>apiVersion: dapr.io/v1alpha1
@@ -469,7 +469,7 @@ scopes:
 
         <div class="code-panel" id="tab-resiliency">
           <div class="code-meta">
-            <span>Template: <code>generateResiliency.mtl</code></span>
+            <span><strong>Resiliency Policy</strong></span>
             <span>Timeouts, constant/exponential retries, circuit breakers, and app/actor/component targets</span>
           </div>
           <pre>apiVersion: dapr.io/v1alpha1
@@ -517,7 +517,7 @@ targets:
 
         <div class="code-panel" id="tab-subscription">
           <div class="code-meta">
-            <span>Templates: <code>generateSubscription.mtl</code> &amp; <code>generateHttpEndpoint.mtl</code></span>
+            <span><strong>Subscription &amp; HTTP Endpoint</strong></span>
             <span>Declarative v2alpha1 Subscriptions with CEL routing and mTLS HTTPEndpoints</span>
           </div>
           <pre>apiVersion: dapr.io/v2alpha1

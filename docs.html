@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Documentation — Dapr Designer</title>
-  <meta name="description" content="Complete documentation for Dapr Designer: concepts, metamodel, installation, first project walkthrough, and Acceleo YAML export reference." />
+  <meta name="description" content="User guide for Dapr Designer: core concepts, installation, modeling your first Dapr architecture, and exporting Dapr YAML configurations." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -38,37 +38,37 @@
 
   <main class="container docs-layout">
     <aside class="docs-sidebar" aria-label="Documentation sections">
-      <h4>Documentation</h4>
+      <h4>User Guide</h4>
       <ul class="docs-nav">
         <li><a href="#overview">Overview</a></li>
-        <li><a href="#concepts">Core Concepts &amp; Metamodel</a></li>
+        <li><a href="#concepts">How Models Are Organized</a></li>
         <li><a href="#installation">Installing Dapr Designer</a></li>
         <li><a href="#first-project">Modeling Your First Architecture</a></li>
-        <li><a href="#yaml-reference">Exported YAML Reference</a></li>
-        <li><a href="#repositories">Source Repositories</a></li>
-        <li><a href="#roadmap">Roadmap &amp; Contributing</a></li>
+        <li><a href="#yaml-reference">Exported YAML Guide</a></li>
+        <li><a href="#running-dapr">Running Generated Configs</a></li>
+        <li><a href="#community">Roadmap &amp; Support</a></li>
       </ul>
     </aside>
 
     <article class="docs-content">
       <h1 id="overview">Dapr Designer Documentation</h1>
       <p>
-        <strong>Dapr Designer</strong> is an open-source visual modeler for <a href="https://dapr.io" target="_blank" rel="noopener">Dapr (Distributed Application Runtime)</a>.
-        It enables software architects and platform engineers to model microservices architectures, infrastructure components, security policies, and resiliency rules visually, and then export them into standard Dapr YAML configuration files.
+        <strong>Dapr Designer</strong> is an open-source visual modeling tool for <a href="https://dapr.io" target="_blank" rel="noopener">Dapr (Distributed Application Runtime)</a>.
+        It lets software architects and platform engineers design microservices architectures, infrastructure components, security boundaries, and resiliency policies on visual diagrams—and export them directly into ready-to-use Dapr YAML configuration files.
       </p>
 
       <div class="callout">
-        <strong>Architecture Stack:</strong> Dapr Designer combines an Eclipse EMF/Ecore metamodel (<code>daprdesigner</code>), a graphical workbench built with <strong>Obeo Designer</strong> and <strong>Eclipse Sirius</strong> (<code>io.dapr.daprdesigner.design</code>), and a model-to-text generator built with <strong>Eclipse Acceleo</strong> (<code>io.daprtools.generate</code>).
+        <strong>Why model visually?</strong> Instead of manually maintaining dozens of interconnected YAML files across environments, Dapr Designer keeps your services, component bindings, secret references, and policies in one visual workspace and generates consistent manifests on demand.
       </div>
 
-      <h2 id="concepts">Core Concepts &amp; Metamodel</h2>
-      <p>The Dapr Designer metamodel (<code>http://dapr.io/daprtools/daprdesigner</code>) organizes a distributed system hierarchically:</p>
+      <h2 id="concepts">How Models Are Organized</h2>
+      <p>Every Dapr Designer project organizes your distributed system from high-level environments down to individual service and component settings:</p>
       <ul>
-        <li><strong>DaprArchitecture:</strong> The root model container holding top-level <code>Block</code> elements.</li>
-        <li><strong>Block &amp; Environment:</strong> Logical groupings (e.g., <code>ENVIRONMENT</code>, <code>MICROSERVICES</code>, <code>ACTORS</code>, <code>WORKFLOW</code>, <code>JOBS</code>, <code>PUBSUB</code>, <code>STATESTORE</code>, <code>SECRETSTORE</code>, <code>CONFIGURATION</code>).</li>
-        <li><strong>Namespace &amp; Trustdomain:</strong> Isolation and identity boundaries used by Apps, Components, and Access Control policies.</li>
-        <li><strong>App &amp; Compute Subtypes:</strong> <code>App</code>, <code>Actor</code>, <code>Jobs</code>, and <code>Workflow</code> nodes with <code>appId</code>, <code>appDirPath</code>, <code>appHealthCheckPath</code>, <code>containerImage</code>, <code>sdkLanguage</code>, and attached <code>AppConfiguration</code> specs.</li>
-        <li><strong>NodeBlocks:</strong> Typed containers inside diagrams that organize specific Dapr resources and open dedicated Sirius sub-diagrams on double-click.</li>
+        <li><strong>Architecture &amp; Environments:</strong> Group your system by deployment environment (such as <em>development</em>, <em>staging</em>, or <em>production</em>) so each environment can have its own component bindings and run configuration.</li>
+        <li><strong>Namespaces &amp; Trust Domains:</strong> Define isolation and identity boundaries used to scope components and enforce service-to-service access control policies.</li>
+        <li><strong>Workloads (Apps, Actors, Workflows &amp; Jobs):</strong> Model each microservice with its App ID, source directory, startup command, health check endpoint, container image, SDK language (C#, Java, Node, Python, Rust), and Swagger/OpenAPI link.</li>
+        <li><strong>Dapr Components:</strong> Visually wire Pub/Sub brokers, State Stores, Secret Stores, Input/Output Bindings, Configuration Stores, Distributed Locks, Cryptography, Middleware, Name Resolution, and Conversation AI components—complete with secret key or environment variable references.</li>
+        <li><strong>Cross-Cutting Policies:</strong> Attach App Access Control, API Allowlists, Tracing (OpenTelemetry / Zipkin), Metrics, Logging, Subscriptions with CEL routing, Resiliency (timeouts, retries, circuit breakers), and mTLS HTTP Endpoints.</li>
       </ul>
 
       <h2 id="installation">Installing Dapr Designer</h2>
@@ -88,73 +88,72 @@
 
       <h2 id="first-project">Modeling Your First Architecture</h2>
       <ol>
-        <li>Create a new Modeling Project in Obeo Designer and create a <code>.daprdesigner</code> model file.</li>
-        <li>Enable the <strong>ArchitectureViewpoint</strong> on your modeling project.</li>
-        <li>Open the root <strong>Architecture</strong> diagram and add an <code>Environment</code> block (e.g., <code>development</code>).</li>
-        <li>Inside the Environment, define a <code>Namespace</code> and <code>Trustdomain</code>, then add service groups for Microservices, Actors, Pub/Sub, State Stores, Secret Stores, and Resiliency.</li>
-        <li>Double-click any <code>Block</code> or <code>NodeBlock</code> to drill down into its specialized diagram (such as <code>AppNodeBlocks</code>, <code>PubSubNodeBlocks</code>, or <code>ResiliencyNodeBlocks</code>).</li>
-        <li>Use the Properties view to bind metadata, <code>secretKeyRef</code> / <code>envRef</code> values, and app scopes.</li>
-        <li>Right-click your model or target element and trigger the <strong>Dapr YAML Generation</strong> action from <code>io.daprtools.generate.ui</code>.</li>
+        <li><strong>Create a Modeling Project:</strong> In Obeo Designer, create a new Modeling Project and add a new <code>.daprdesigner</code> model file.</li>
+        <li><strong>Enable the Viewpoint:</strong> Right-click your project and enable <strong>ArchitectureViewpoint</strong> so all Dapr diagrams become available.</li>
+        <li><strong>Add an Environment:</strong> Open the root <strong>Architecture</strong> diagram and drop an <strong>Environment</strong> container (for example, <code>development</code>).</li>
+        <li><strong>Define Boundaries &amp; Groups:</strong> Inside the Environment, add a <strong>Namespace</strong> and <strong>Trustdomain</strong>, then add groups for Microservices, Actors, Pub/Sub, State Stores, Secret Stores, and Resiliency.</li>
+        <li><strong>Drill Down by Double-Clicking:</strong> Double-click any group or resource block to open its dedicated diagram (for example, configuring apps, components, subscriptions, or resiliency policies in detail).</li>
+        <li><strong>Configure Properties:</strong> Select any node to fill in its properties—such as App ID, directory path, provider type/version, <code>secretKeyRef</code> or <code>envRef</code> metadata, and scoped apps.</li>
+        <li><strong>Export Dapr YAML:</strong> Right-click your Environment, App, Component, Subscription, Resiliency, or HTTP Endpoint element and choose the <strong>Generate</strong> action to export your YAML files.</li>
       </ol>
 
-      <h2 id="yaml-reference">Exported YAML Reference</h2>
+      <h2 id="yaml-reference">Exported YAML Guide</h2>
+      <p>Depending on which element you export, Dapr Designer generates standard Dapr manifests organized into clean folders:</p>
       <table class="docs-table">
         <thead>
           <tr>
-            <th>Acceleo Template</th>
-            <th>Model Element</th>
+            <th>Dapr Artifact</th>
+            <th>What You Model</th>
             <th>Generated Output Path</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><code>generateMainAppLocal.mtl</code></td>
-            <td><code>Block</code> (<code>ENVIRONMENT</code>)</td>
+            <td><strong>Multi-App Run File</strong></td>
+            <td>An Environment with its Apps, commands, and health checks</td>
             <td><code>dapr-&lt;env&gt;.yaml</code></td>
           </tr>
           <tr>
-            <td><code>generateApp.mtl</code></td>
-            <td><code>App</code> + <code>AppConfiguration</code></td>
+            <td><strong>App Configuration</strong></td>
+            <td>App Access Control, API allowlists, Logging, Metrics, Tracing, Middleware, Secrets</td>
             <td><code>./app/&lt;app&gt;.yaml</code></td>
           </tr>
           <tr>
-            <td><code>generateComponent.mtl</code></td>
-            <td><code>Component</code> (PubSub, StateStore, etc.)</td>
+            <td><strong>Component Manifest</strong></td>
+            <td>Pub/Sub, State Store, Secret Store, Bindings, Locks, Cryptography, etc.</td>
             <td><code>./component/&lt;name&gt;.yaml</code></td>
           </tr>
           <tr>
-            <td><code>generateResiliency.mtl</code></td>
-            <td><code>ResiliencyConfiguration</code></td>
+            <td><strong>Resiliency Policy</strong></td>
+            <td>Timeouts, constant/exponential retries, circuit breakers, and targets</td>
             <td><code>./configuration/&lt;name&gt;.yaml</code></td>
           </tr>
           <tr>
-            <td><code>generateSubscription.mtl</code></td>
-            <td><code>SubscriptionConfiguration</code></td>
+            <td><strong>Subscription</strong></td>
+            <td>Topic, Pub/Sub binding, CEL route rules, dead-letter topic, bulk subscribe</td>
             <td><code>./configuration/&lt;name&gt;.yaml</code></td>
           </tr>
           <tr>
-            <td><code>generateHttpEndpoint.mtl</code></td>
-            <td><code>HTTPEndPoint</code></td>
+            <td><strong>HTTP Endpoint</strong></td>
+            <td>External <code>baseUrl</code>, headers, clientTLS secret refs, and scopes</td>
             <td><code>./configuration/&lt;name&gt;.yaml</code></td>
           </tr>
         </tbody>
       </table>
 
-      <h2 id="repositories">Source Repositories</h2>
-      <ul>
-        <li><a href="https://github.com/daprtools/daprdesigner" target="_blank" rel="noopener">daprtools/daprdesigner</a> (<code>development</code> branch) &mdash; EMF/Ecore metamodel, edit, and editor plugins.</li>
-        <li><a href="https://github.com/daprtools/odesign" target="_blank" rel="noopener">daprtools/odesign</a> (<code>development</code> branch) &mdash; Sirius <code>.odesign</code> viewpoint, Acceleo generators, UI action, and p2 update site.</li>
-        <li><a href="https://github.com/daprtools/daprtools.github.io" target="_blank" rel="noopener">daprtools/daprtools.github.io</a> (<code>development</code> branch) &mdash; Initial Hugo documentation repository.</li>
-      </ul>
+      <h2 id="running-dapr">Running Generated Configs</h2>
+      <p>Once your YAML files are exported into your workspace, you can launch your entire modeled environment locally with the Dapr CLI:</p>
+      <pre>dapr run -f dapr-development.yaml</pre>
+      <p>For Kubernetes deployments, apply the generated <code>./component/</code>, <code>./app/</code>, and <code>./configuration/</code> manifests alongside your service deployments using <code>kubectl apply -f</code>.</p>
 
-      <h2 id="roadmap">Roadmap &amp; Contributing</h2>
-      <p>Planned areas for community contribution and expansion:</p>
+      <h2 id="community">Roadmap &amp; Support</h2>
+      <p>Upcoming improvements and ways to get involved:</p>
       <ul>
-        <li>Additional Dapr component presets and validation rules in the Sirius properties view.</li>
-        <li>Kubernetes / Helm manifest export alongside local <code>dapr-&lt;env&gt;.yaml</code> multi-app run files.</li>
-        <li>Expanded tutorials, sample <code>.daprdesigner</code> architectures, and automated CI builds for the p2 update site.</li>
+        <li><strong>Component Presets &amp; Validation:</strong> Built-in templates for popular Dapr providers and live diagram validation checks.</li>
+        <li><strong>Kubernetes &amp; Helm Export:</strong> Direct generation of Kubernetes deployment manifests alongside local multi-app run files.</li>
+        <li><strong>Sample Architectures:</strong> Ready-to-open <code>.daprdesigner</code> reference models for event-driven microservices and workflow apps.</li>
       </ul>
-      <p>Contributions are welcome via pull requests on the <a href="https://github.com/daprtools" target="_blank" rel="noopener">daprtools GitHub organization</a>.</p>
+      <p>Found a bug or want to request a feature? Open an issue or pull request on the <a href="https://github.com/daprtools" target="_blank" rel="noopener">Dapr Tools GitHub organization</a>.</p>
     </article>
   </main>
 
@@ -166,8 +165,8 @@
       </div>
       <div class="footer-links">
         <a href="index.html">Home</a>
-        <a href="https://github.com/daprtools/daprdesigner" target="_blank" rel="noopener">Metamodel Repo</a>
-        <a href="https://github.com/daprtools/odesign" target="_blank" rel="noopener">Sirius &amp; Acceleo Repo</a>
+        <a href="https://github.com/daprtools/daprdesigner" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/daprtools/odesign/raw/development/DaprDesignerUpdateSite.zip">Download Plugin</a>
       </div>
     </div>
   </footer>
