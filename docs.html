@@ -73,10 +73,15 @@
 
       <h2 id="installation">Installing Dapr Designer</h2>
       <ol>
-        <li>Install <strong>Java 17</strong> (recommended via <a href="https://sdkman.io" target="_blank" rel="noopener">SDKMAN!</a>).</li>
+        <li>Install <strong>Java 21</strong> (recommended via <a href="https://sdkman.io" target="_blank" rel="noopener">SDKMAN!</a>).</li>
         <li>Download and install <a href="https://www.obeosoft.com/en/products/obeo-designer/" target="_blank" rel="noopener">Obeo Designer</a>. (If running on macOS, follow Obeo's macOS Gatekeeper/JRE notes.)</li>
-        <li>Launch Obeo Designer and open <strong>Help &rarr; Install New Software...</strong>.</li>
-        <li>Select the Obeo update site from the dropdown if additional Sirius/Acceleo runtime features are required, install, and restart.</li>
+        <li>Launch Obeo Designer and open <strong>Help &rarr; Install New Software...</strong>. <strong>Before installing Dapr Designer</strong>, install the two required prerequisite features from their Eclipse update sites:
+          <ul>
+            <li><strong>Sirius ELK (Experimental):</strong> add update site <code>https://download.eclipse.org/sirius/updates/releases/7.5.1/2025-09/</code> and install the Sirius ELK feature.</li>
+            <li><strong>Acceleo:</strong> add update site <code>https://download.eclipse.org/acceleo/updates/releases/</code> and install the Acceleo runtime/SDK features.</li>
+          </ul>
+        </li>
+        <li>Restart Obeo Designer after installing Sirius ELK and Acceleo.</li>
         <li>Download <a href="https://github.com/daprtools/odesign/raw/development/DaprDesignerUpdateSite.zip">DaprDesignerUpdateSite.zip</a>.</li>
         <li>In <strong>Help &rarr; Install New Software...</strong>, click <strong>Add... &rarr; Archive...</strong>, select <code>DaprDesignerUpdateSite.zip</code>, select the <strong>Dapr Designer Feature</strong>, complete the installation, and restart Obeo Designer.</li>
       </ol>
