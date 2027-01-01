@@ -1,1 +1,634 @@
-Hello World
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dapr Designer — Visual Modeler &amp; YAML Generator for Dapr</title>
+  <meta name="description" content="Dapr Designer is an open-source visual modeler for Dapr microservices architectures built with Eclipse Sirius, Obeo Designer, and Acceleo." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">
+          <img src="assets/icons/DaprArchitecture.svg" alt="Dapr Designer" />
+        </span>
+        <span>Dapr Designer</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#building-blocks">Building Blocks</a>
+        <a href="#yaml-export">YAML Export</a>
+        <a href="#install">Install</a>
+        <a href="docs.html">Documentation</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/daprtools/daprdesigner" class="btn btn-outline-dark btn-sm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/daprtools/odesign/raw/development/DaprDesignerUpdateSite.zip" class="btn btn-primary btn-sm">Download Plugin</a>
+      </div>
+
+      <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Open Source &bull; Eclipse Sirius + Obeo Designer + Acceleo</div>
+        <h1>Visually Model <span>Dapr Microservices</span> &amp; Export Production YAML</h1>
+        <p class="hero-lead">
+          Design your complete Dapr architecture in rich graphical detail—from microservices, actors, and workflows to resiliency policies, mTLS endpoints, and access control—then generate ready-to-run Dapr configurations with one click.
+        </p>
+        <div class="hero-cta">
+          <a href="https://github.com/daprtools/odesign/raw/development/DaprDesignerUpdateSite.zip" class="btn btn-primary">Download Update Site (.zip)</a>
+          <a href="docs.html" class="btn btn-outline-dark">Read Documentation</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>20</strong>
+            <span>Sirius Diagram Views</span>
+          </div>
+          <div class="stat-item">
+            <strong>10+</strong>
+            <span>Dapr Component Types</span>
+          </div>
+          <div class="stat-item">
+            <strong>9</strong>
+            <span>App Configuration Specs</span>
+          </div>
+          <div class="stat-item">
+            <strong>5</strong>
+            <span>Acceleo YAML Generators</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Model to YAML Preview -->
+      <div class="canvas-card" aria-label="Visual modeling to YAML export preview">
+        <div class="canvas-header">
+          <div class="window-dots"><span></span><span></span><span></span></div>
+          <span>ArchitectureViewpoint &mdash; My.daprdesigner</span>
+        </div>
+        <div class="canvas-body">
+          <div class="arch-env">
+            <div class="arch-env-title">
+              <span>Environment: development</span>
+              <span>Trustdomain: public</span>
+            </div>
+            <div class="arch-nodes">
+              <div class="arch-node">
+                <img src="assets/icons/App.svg" alt="App" />
+                <div>
+                  <div class="arch-node-title">orders</div>
+                  <div class="arch-node-sub">App &bull; HTTP/gRPC</div>
+                </div>
+              </div>
+              <div class="arch-node">
+                <img src="assets/icons/Actor.svg" alt="Actor" />
+                <div>
+                  <div class="arch-node-title">userActor</div>
+                  <div class="arch-node-sub">Actor &bull; Virtual</div>
+                </div>
+              </div>
+              <div class="arch-node">
+                <img src="assets/icons/PubSub.svg" alt="PubSub" />
+                <div>
+                  <div class="arch-node-title">kafka_local</div>
+                  <div class="arch-node-sub">pubsub.kafka v1</div>
+                </div>
+              </div>
+              <div class="arch-node">
+                <img src="assets/icons/ResiliencyConfiguration.svg" alt="Resiliency" />
+                <div>
+                  <div class="arch-node-title">resiliencyConf</div>
+                  <div class="arch-node-sub">Retry &bull; CB &bull; Timeout</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-arrow">&#8595; Acceleo Model-to-Text Export</div>
+
+          <pre class="yaml-mini"><span class="yaml-key">apiVersion:</span> <span class="yaml-val">dapr.io/v1alpha1</span>
+<span class="yaml-key">kind:</span> <span class="yaml-val">Component</span>
+<span class="yaml-key">metadata:</span>
+  <span class="yaml-key">name:</span> <span class="yaml-str">kafka_local</span>
+  <span class="yaml-key">namespace:</span> <span class="yaml-str">dev</span>
+<span class="yaml-key">spec:</span>
+  <span class="yaml-key">type:</span> <span class="yaml-val">pubsub.kafka</span>
+  <span class="yaml-key">version:</span> <span class="yaml-val">v1</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Dapr Designer -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Why Dapr Designer</span>
+        <h2>Model First. Configure Once. Export Everywhere.</h2>
+        <p>Hand-crafting dozens of interconnected Dapr YAML files across namespaces, apps, and environments is error-prone. Dapr Designer gives architects a single source of truth.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">
+            <img src="assets/icons/DaprArchitecture.svg" alt="Architecture Icon" />
+          </div>
+          <h3>20 Specialized Sirius Diagrams</h3>
+          <p>Navigate seamlessly from high-level <strong>Architecture</strong> and <strong>Environment</strong> views down into dedicated diagrams for Apps, Actors, Workflows, Pub/Sub, Resiliency, and more.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <img src="assets/icons/AppAccessControl.svg" alt="Security Icon" />
+          </div>
+          <h3>Fine-Grained Security &amp; Policies</h3>
+          <p>Model Trustdomains, Namespaces, App-to-App invocation allowlists with HTTP verb rules, Dapr API allow/deny lists, Secret Store scopes, and mTLS <code>HTTPEndpoint</code> specs.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <img src="assets/icons/ComponentSpec.svg" alt="Export Icon" />
+          </div>
+          <h3>One-Click Acceleo YAML Export</h3>
+          <p>Transform your <code>.daprdesigner</code> model into clean Dapr manifests: multi-app run files (<code>dapr-env.yaml</code>), App Configurations, Components, Subscriptions, and Resiliency specs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Building Blocks & Metamodel Explorer -->
+  <section id="building-blocks" class="section section-subtle">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Metamodel Coverage</span>
+        <h2>Every Dapr Building Block, Visually Modeled</h2>
+        <p>Backed by an Eclipse EMF/Ecore metamodel (<code>daprdesigner.ecore</code>), every diagram element maps directly to Dapr resource schemas.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter building blocks">
+        <button class="filter-btn active" data-filter="all">All Building Blocks</button>
+        <button class="filter-btn" data-filter="compute">Compute &amp; Environments</button>
+        <button class="filter-btn" data-filter="components">Dapr Components</button>
+        <button class="filter-btn" data-filter="config">App Configuration</button>
+        <button class="filter-btn" data-filter="resiliency">Resiliency &amp; Routing</button>
+      </div>
+
+      <div class="blocks-grid">
+        <!-- Compute & Environments -->
+        <div class="block-item" data-category="compute">
+          <img src="assets/icons/App.svg" alt="App" />
+          <div>
+            <h4>App (Microservice)</h4>
+            <p>App ID, directory path, health check, container image, SDK language (C#, Java, Node, Python, Rust), and Swagger link.</p>
+            <span class="block-tag">AppNodeBlocks</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="compute">
+          <img src="assets/icons/Actor.svg" alt="Actor" />
+          <div>
+            <h4>Virtual Actors</h4>
+            <p>Specialized App subtype for stateful, single-threaded Dapr Virtual Actors scoped to namespaces and trust domains.</p>
+            <span class="block-tag">ActorNodeBlocks</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="compute">
+          <img src="assets/icons/Jobs.svg" alt="Jobs" />
+          <div>
+            <h4>Jobs</h4>
+            <p>Model scheduled and background job workloads alongside your microservices and actors.</p>
+            <span class="block-tag">JobNodeBlocks</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="compute">
+          <img src="assets/icons/Workflow.svg" alt="Workflow" />
+          <div>
+            <h4>Workflows</h4>
+            <p>Design durable workflow applications and orchestrate long-running microservice processes.</p>
+            <span class="block-tag">WorkflowNodeBlocks</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="compute">
+          <img src="assets/icons/Environment.svg" alt="Environment" />
+          <div>
+            <h4>Environment &amp; Namespaces</h4>
+            <p>Group services into deployment environments with explicit <code>Namespace</code> and <code>Trustdomain</code> boundaries.</p>
+            <span class="block-tag">Environment</span>
+          </div>
+        </div>
+
+        <!-- Components -->
+        <div class="block-item" data-category="components">
+          <img src="assets/icons/PubSub.svg" alt="PubSub" />
+          <div>
+            <h4>Pub/Sub</h4>
+            <p>Configure Kafka, Redis, or cloud brokers with secret references, env vars, and app scopes.</p>
+            <span class="block-tag">PubSubNodeBlocks</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="components">
+          <img src="assets/icons/StateStore.svg" alt="StateStore" />
+          <div>
+            <h4>State Store</h4>
+            <p>Model state management components with provider versions, init timeouts, and scoped microservices.</p>
+            <span class="block-tag">StateStoreNodeBlocks</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="components">
+          <img src="assets/icons/Bindings.svg" alt="Bindings" />
+          <div>
+            <h4>Input &amp; Output Bindings</h4>
+            <p>Connect external systems and triggers using Dapr's component metadata and secret bindings.</p>
+            <span class="block-tag">BindingsNodeBlocks</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="components">
+          <img src="assets/icons/SecretStore.svg" alt="SecretStore" />
+          <div>
+            <h4>Secret Store</h4>
+            <p>Define secret stores and reference them via <code>secretKeyRef</code> across components and TLS endpoints.</p>
+            <span class="block-tag">SecretStoreNodeBlocks</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="components">
+          <img src="assets/icons/ConfigurationStore.svg" alt="ConfigurationStore" />
+          <div>
+            <h4>Configuration Store</h4>
+            <p>Centralize dynamic application configuration stores with scoped access per service.</p>
+            <span class="block-tag">ConfigurationNodeBlocks</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="components">
+          <img src="assets/icons/Locks.svg" alt="Distributed Locks" />
+          <div>
+            <h4>Distributed Locks</h4>
+            <p>Model distributed lock components for mutual exclusion across replicated services.</p>
+            <span class="block-tag">LocksNodeBlocks</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="components">
+          <img src="assets/icons/Cryptography.svg" alt="Cryptography" />
+          <div>
+            <h4>Cryptography</h4>
+            <p>Configure Dapr cryptography components backed by key vaults and secret stores.</p>
+            <span class="block-tag">CryptographyNodeBlocks</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="components">
+          <img src="assets/icons/Middleware.svg" alt="Middleware" />
+          <div>
+            <h4>Middleware &amp; Conversation</h4>
+            <p>Model HTTP pipeline middleware, name resolution, and Dapr Conversation AI components.</p>
+            <span class="block-tag">Middleware / Conversation</span>
+          </div>
+        </div>
+
+        <!-- App Configuration -->
+        <div class="block-item" data-category="config">
+          <img src="assets/icons/AppAccessControl.svg" alt="AppAccessControl" />
+          <div>
+            <h4>App Access Control</h4>
+            <p>Define default actions, trust domains, and per-app HTTP/gRPC operation policies.</p>
+            <span class="block-tag">AppConfiguration</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="config">
+          <img src="assets/icons/APIAccessControl.svg" alt="APIAccessControl" />
+          <div>
+            <h4>API Access Control</h4>
+            <p>Allow or deny specific Dapr APIs (State, Publish, Invoke, Secrets, Actors, Workflows) by protocol.</p>
+            <span class="block-tag">APIAccessControl</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="config">
+          <img src="assets/icons/TracingConfiguration.svg" alt="Observability" />
+          <div>
+            <h4>Tracing, Metrics &amp; Logging</h4>
+            <p>Configure OpenTelemetry/Zipkin sampling, Prometheus cardinality buckets, and API logging rules.</p>
+            <span class="block-tag">Observability</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="config">
+          <img src="assets/icons/Secrets.svg" alt="Secrets Access" />
+          <div>
+            <h4>Secrets &amp; Denied Components</h4>
+            <p>Restrict secret store keys per app and block unauthorized component types in production.</p>
+            <span class="block-tag">SecretsAccessConfiguration</span>
+          </div>
+        </div>
+
+        <!-- Resiliency & Routing -->
+        <div class="block-item" data-category="resiliency">
+          <img src="assets/icons/ResiliencyConfiguration.svg" alt="Resiliency" />
+          <div>
+            <h4>Resiliency Policies &amp; Targets</h4>
+            <p>Design timeouts, constant/exponential retries, and circuit breakers targeting Apps, Actors, and Components.</p>
+            <span class="block-tag">ResiliencyNodeBlocks</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="resiliency">
+          <img src="assets/icons/SubscriptionConfiguration.svg" alt="Subscription" />
+          <div>
+            <h4>Subscriptions &amp; Routing</h4>
+            <p>Model <code>dapr.io/v2alpha1</code> subscriptions with CEL match rules, dead-letter topics, and bulk subscribe.</p>
+            <span class="block-tag">SubscriptionNodeBlocks</span>
+          </div>
+        </div>
+
+        <div class="block-item" data-category="resiliency">
+          <img src="assets/icons/HTTPEndPoint.svg" alt="HTTPEndPoint" />
+          <div>
+            <h4>HTTP Endpoints &amp; mTLS</h4>
+            <p>Configure external <code>HTTPEndpoint</code> base URLs, custom headers, and clientTLS secret references.</p>
+            <span class="block-tag">HttpEndpointNodeBlocks</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YAML Export Showcase -->
+  <section id="yaml-export" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Acceleo Code Generation</span>
+        <h2>Actual YAML Output Generated from Your Model</h2>
+        <p>Every artifact below is generated directly by Dapr Designer's Acceleo templates (<code>io.daprtools.generate</code>) from a modeled architecture.</p>
+      </div>
+
+      <div class="code-showcase">
+        <div class="code-tabs">
+          <div class="code-tab-list" role="tablist">
+            <button class="code-tab active" data-tab="tab-multiapp">dapr-development.yaml</button>
+            <button class="code-tab" data-tab="tab-appconfig">orders.yaml (App Config)</button>
+            <button class="code-tab" data-tab="tab-component">kafka_local.yaml (Component)</button>
+            <button class="code-tab" data-tab="tab-resiliency">resiliencyConf.yaml</button>
+            <button class="code-tab" data-tab="tab-subscription">Subscription &amp; HTTPEndpoint</button>
+          </div>
+          <button class="copy-btn" type="button">Copy YAML</button>
+        </div>
+
+        <div class="code-panel active" id="tab-multiapp">
+          <div class="code-meta">
+            <span>Template: <code>generateMainAppLocal.mtl</code></span>
+            <span>Multi-app local run configuration for an Environment block</span>
+          </div>
+          <pre>version: 1
+common:
+  resourcesPath: ./components
+
+apps:
+  appId: account
+  appDirPath: ./account
+  command: [ "python" , "app.py" ]
+  appHealthCheckPath: "/healthz"
+  configFilePath: account/config.yaml
+  appId: orders
+  appHealthCheckPath: "/healthz"
+  configFilePath: orders/config.yaml
+  appId: payments
+  appHealthCheckPath: "/healthz"
+  configFilePath: payments/config.yaml</pre>
+        </div>
+
+        <div class="code-panel" id="tab-appconfig">
+          <div class="code-meta">
+            <span>Template: <code>generateApp.mtl</code></span>
+            <span>App Configuration with Access Control, API Allowlist, Logging, Metrics &amp; Tracing</span>
+          </div>
+          <pre>apiVersion: dapr.io/v1alpha1
+kind: Configuration
+metadata:
+  name: orders
+  namespace: dev
+spec:
+  accessControl:
+    defaultAction: deny
+    trustDomain: public
+    policies:
+    - appId: app_1
+      defaultAction: allow
+      namespace: dev
+    - appId: app_2
+      defaultAction: allow
+      namespace: dev</pre>
+        </div>
+
+        <div class="code-panel" id="tab-component">
+          <div class="code-meta">
+            <span>Template: <code>generateComponent.mtl</code></span>
+            <span>Component manifest with SecretStore auth, secretKeyRef, and app scopes</span>
+          </div>
+          <pre>apiVersion: dapr.io/v1alpha1
+kind: Component
+auth:
+  secretstore: secretstore
+metadata:
+  name: kafka_local
+  namespace: dev
+spec:
+  type: pubsub.kafka
+  version: v1
+  ignoreErrors: false
+  metadata:
+    - name: brokers
+      secretKeyRef:
+        name: kafkabrokers
+        key: brokerhost
+scopes:
+  - app_2
+  - app_3
+  - app_4
+  - userActor
+  - app_1</pre>
+        </div>
+
+        <div class="code-panel" id="tab-resiliency">
+          <div class="code-meta">
+            <span>Template: <code>generateResiliency.mtl</code></span>
+            <span>Timeouts, constant/exponential retries, circuit breakers, and app/actor/component targets</span>
+          </div>
+          <pre>apiVersion: dapr.io/v1alpha1
+kind: Resiliency
+metadata:
+  name: resiliencyConf
+version: v1alpha1
+scopes:
+  - app_1
+  - app_2
+  - account
+  - userActor
+  - payments
+spec:
+  policies:
+    timeouts:
+      rt_18: 10
+      rt_19: 30
+    retries:
+      rp_20:
+        policy: exponential
+        duration: 5s
+        maxInterval: 20s
+        maxRetries: 20
+    circuitBreakers:
+      cbp_22:
+        maxRequests: 20
+        interval: 30s
+        timeout: 40s
+        trip: consecutiveFailures &gt; 5
+targets:
+  apps:
+    app_2:
+      timeout: rt_18
+      retry: rp_20
+      circuitBreaker: cbp_22
+      circuitBreakerCacheSize: 40
+  actors:
+    payments:
+      timeout: rt_19
+      retry: rp_20
+      circuitBreaker: cbp_22
+      circuitBreakerCacheSize: 30</pre>
+        </div>
+
+        <div class="code-panel" id="tab-subscription">
+          <div class="code-meta">
+            <span>Templates: <code>generateSubscription.mtl</code> &amp; <code>generateHttpEndpoint.mtl</code></span>
+            <span>Declarative v2alpha1 Subscriptions with CEL routing and mTLS HTTPEndpoints</span>
+          </div>
+          <pre>apiVersion: dapr.io/v2alpha1
+kind: Subscription
+metadata:
+  name: kafkasubscribe
+spec:
+  topic: orders
+  routes:
+    rules:
+      - match: event.type == "order.created"
+        path: /orders/created
+  pubsubname: kafka_local
+  deadLetterTopic: orders-dlq
+  bulkSubscribe:
+    enabled: true
+    maxMessagesCount: 100
+    maxAwaitDurationMs: 40ms
+scopes:
+  - orders</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Installation -->
+  <section id="install" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Get Started</span>
+        <h2>Install Dapr Designer in Minutes</h2>
+        <p>Distributed as an Eclipse p2 Update Site archive ready to install into Obeo Designer.</p>
+      </div>
+
+      <div class="steps-list">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Install Java 17</h3>
+          <p>Ensure JDK 17 is installed on your machine (recommended via <a href="https://sdkman.io" target="_blank" rel="noopener">SDKMAN!</a>).</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Install Obeo Designer</h3>
+          <p>Download and launch <a href="https://www.obeosoft.com/en/products/obeo-designer/" target="_blank" rel="noopener">Obeo Designer</a>, then install Sirius/Acceleo features if prompted.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Add Update Site</h3>
+          <p>Download <a href="https://github.com/daprtools/odesign/raw/development/DaprDesignerUpdateSite.zip">DaprDesignerUpdateSite.zip</a> and add it via <em>Help &rarr; Install New Software</em>.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3>Model &amp; Export</h3>
+          <p>Create a <code>.daprdesigner</code> model, open the Architecture viewpoint, and generate Dapr YAML configs. <a href="docs.html#installation">Full guide &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Built With / Ecosystem -->
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Open Source Stack</span>
+        <h2>Built on Proven Eclipse Modeling Technologies</h2>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h4>Dapr</h4>
+          <p>Portable, event-driven runtime for building resilient microservice applications.</p>
+          <a href="https://dapr.io" target="_blank" rel="noopener">dapr.io &rarr;</a>
+        </div>
+        <div class="stack-card">
+          <h4>Obeo Designer</h4>
+          <p>Workbench for creating custom graphical modeling tools tailored to domain experts.</p>
+          <a href="https://www.obeosoft.com/en/products/obeo-designer/" target="_blank" rel="noopener">obeosoft.com &rarr;</a>
+        </div>
+        <div class="stack-card">
+          <h4>Eclipse Sirius</h4>
+          <p>Powers the <code>ArchitectureViewpoint</code> and 20 interactive diagram representations.</p>
+          <a href="https://eclipse.dev/sirius/" target="_blank" rel="noopener">eclipse.dev/sirius &rarr;</a>
+        </div>
+        <div class="stack-card">
+          <h4>Eclipse Acceleo</h4>
+          <p>Model-to-text templates transforming EMF models into Dapr YAML manifests.</p>
+          <a href="https://eclipse.dev/acceleo/" target="_blank" rel="noopener">eclipse.dev/acceleo &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Dapr Designer</strong> &bull; Created by <a href="https://github.com/rkvsraman" target="_blank" rel="noopener">RKVS Raman</a>.
+        Eclipse Sirius, Acceleo, and Dapr are trademarks of their respective foundations.
+      </div>
+      <div class="footer-links">
+        <a href="docs.html">Docs</a>
+        <a href="https://github.com/daprtools/daprdesigner" target="_blank" rel="noopener">Metamodel Repo</a>
+        <a href="https://github.com/daprtools/odesign" target="_blank" rel="noopener">Sirius &amp; Acceleo Repo</a>
+        <a href="https://github.com/daprtools/daprtools.github.io" target="_blank" rel="noopener">Website Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

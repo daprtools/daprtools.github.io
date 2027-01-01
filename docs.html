@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — Dapr Designer</title>
+  <meta name="description" content="Complete documentation for Dapr Designer: concepts, metamodel, installation, first project walkthrough, and Acceleo YAML export reference." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">
+          <img src="assets/icons/DaprArchitecture.svg" alt="Dapr Designer" />
+        </span>
+        <span>Dapr Designer</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#building-blocks">Building Blocks</a>
+        <a href="index.html#yaml-export">YAML Export</a>
+        <a href="index.html#install">Install</a>
+        <a href="docs.html" class="active">Documentation</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/daprtools/daprdesigner" class="btn btn-outline-dark btn-sm" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/daprtools/odesign/raw/development/DaprDesignerUpdateSite.zip" class="btn btn-primary btn-sm">Download Plugin</a>
+      </div>
+
+      <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+    </div>
+  </header>
+
+  <main class="container docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation sections">
+      <h4>Documentation</h4>
+      <ul class="docs-nav">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#concepts">Core Concepts &amp; Metamodel</a></li>
+        <li><a href="#installation">Installing Dapr Designer</a></li>
+        <li><a href="#first-project">Modeling Your First Architecture</a></li>
+        <li><a href="#yaml-reference">Exported YAML Reference</a></li>
+        <li><a href="#repositories">Source Repositories</a></li>
+        <li><a href="#roadmap">Roadmap &amp; Contributing</a></li>
+      </ul>
+    </aside>
+
+    <article class="docs-content">
+      <h1 id="overview">Dapr Designer Documentation</h1>
+      <p>
+        <strong>Dapr Designer</strong> is an open-source visual modeler for <a href="https://dapr.io" target="_blank" rel="noopener">Dapr (Distributed Application Runtime)</a>.
+        It enables software architects and platform engineers to model microservices architectures, infrastructure components, security policies, and resiliency rules visually, and then export them into standard Dapr YAML configuration files.
+      </p>
+
+      <div class="callout">
+        <strong>Architecture Stack:</strong> Dapr Designer combines an Eclipse EMF/Ecore metamodel (<code>daprdesigner</code>), a graphical workbench built with <strong>Obeo Designer</strong> and <strong>Eclipse Sirius</strong> (<code>io.dapr.daprdesigner.design</code>), and a model-to-text generator built with <strong>Eclipse Acceleo</strong> (<code>io.daprtools.generate</code>).
+      </div>
+
+      <h2 id="concepts">Core Concepts &amp; Metamodel</h2>
+      <p>The Dapr Designer metamodel (<code>http://dapr.io/daprtools/daprdesigner</code>) organizes a distributed system hierarchically:</p>
+      <ul>
+        <li><strong>DaprArchitecture:</strong> The root model container holding top-level <code>Block</code> elements.</li>
+        <li><strong>Block &amp; Environment:</strong> Logical groupings (e.g., <code>ENVIRONMENT</code>, <code>MICROSERVICES</code>, <code>ACTORS</code>, <code>WORKFLOW</code>, <code>JOBS</code>, <code>PUBSUB</code>, <code>STATESTORE</code>, <code>SECRETSTORE</code>, <code>CONFIGURATION</code>).</li>
+        <li><strong>Namespace &amp; Trustdomain:</strong> Isolation and identity boundaries used by Apps, Components, and Access Control policies.</li>
+        <li><strong>App &amp; Compute Subtypes:</strong> <code>App</code>, <code>Actor</code>, <code>Jobs</code>, and <code>Workflow</code> nodes with <code>appId</code>, <code>appDirPath</code>, <code>appHealthCheckPath</code>, <code>containerImage</code>, <code>sdkLanguage</code>, and attached <code>AppConfiguration</code> specs.</li>
+        <li><strong>NodeBlocks:</strong> Typed containers inside diagrams that organize specific Dapr resources and open dedicated Sirius sub-diagrams on double-click.</li>
+      </ul>
+
+      <h2 id="installation">Installing Dapr Designer</h2>
+      <ol>
+        <li>Install <strong>Java 17</strong> (recommended via <a href="https://sdkman.io" target="_blank" rel="noopener">SDKMAN!</a>).</li>
+        <li>Download and install <a href="https://www.obeosoft.com/en/products/obeo-designer/" target="_blank" rel="noopener">Obeo Designer</a>. (If running on macOS, follow Obeo's macOS Gatekeeper/JRE notes.)</li>
+        <li>Launch Obeo Designer and open <strong>Help &rarr; Install New Software...</strong>.</li>
+        <li>Select the Obeo update site from the dropdown if additional Sirius/Acceleo runtime features are required, install, and restart.</li>
+        <li>Download <a href="https://github.com/daprtools/odesign/raw/development/DaprDesignerUpdateSite.zip">DaprDesignerUpdateSite.zip</a>.</li>
+        <li>In <strong>Help &rarr; Install New Software...</strong>, click <strong>Add... &rarr; Archive...</strong>, select <code>DaprDesignerUpdateSite.zip</code>, select the <strong>Dapr Designer Feature</strong>, complete the installation, and restart Obeo Designer.</li>
+      </ol>
+
+      <h2 id="first-project">Modeling Your First Architecture</h2>
+      <ol>
+        <li>Create a new Modeling Project in Obeo Designer and create a <code>.daprdesigner</code> model file.</li>
+        <li>Enable the <strong>ArchitectureViewpoint</strong> on your modeling project.</li>
+        <li>Open the root <strong>Architecture</strong> diagram and add an <code>Environment</code> block (e.g., <code>development</code>).</li>
+        <li>Inside the Environment, define a <code>Namespace</code> and <code>Trustdomain</code>, then add service groups for Microservices, Actors, Pub/Sub, State Stores, Secret Stores, and Resiliency.</li>
+        <li>Double-click any <code>Block</code> or <code>NodeBlock</code> to drill down into its specialized diagram (such as <code>AppNodeBlocks</code>, <code>PubSubNodeBlocks</code>, or <code>ResiliencyNodeBlocks</code>).</li>
+        <li>Use the Properties view to bind metadata, <code>secretKeyRef</code> / <code>envRef</code> values, and app scopes.</li>
+        <li>Right-click your model or target element and trigger the <strong>Dapr YAML Generation</strong> action from <code>io.daprtools.generate.ui</code>.</li>
+      </ol>
+
+      <h2 id="yaml-reference">Exported YAML Reference</h2>
+      <table class="docs-table">
+        <thead>
+          <tr>
+            <th>Acceleo Template</th>
+            <th>Model Element</th>
+            <th>Generated Output Path</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>generateMainAppLocal.mtl</code></td>
+            <td><code>Block</code> (<code>ENVIRONMENT</code>)</td>
+            <td><code>dapr-&lt;env&gt;.yaml</code></td>
+          </tr>
+          <tr>
+            <td><code>generateApp.mtl</code></td>
+            <td><code>App</code> + <code>AppConfiguration</code></td>
+            <td><code>./app/&lt;app&gt;.yaml</code></td>
+          </tr>
+          <tr>
+            <td><code>generateComponent.mtl</code></td>
+            <td><code>Component</code> (PubSub, StateStore, etc.)</td>
+            <td><code>./component/&lt;name&gt;.yaml</code></td>
+          </tr>
+          <tr>
+            <td><code>generateResiliency.mtl</code></td>
+            <td><code>ResiliencyConfiguration</code></td>
+            <td><code>./configuration/&lt;name&gt;.yaml</code></td>
+          </tr>
+          <tr>
+            <td><code>generateSubscription.mtl</code></td>
+            <td><code>SubscriptionConfiguration</code></td>
+            <td><code>./configuration/&lt;name&gt;.yaml</code></td>
+          </tr>
+          <tr>
+            <td><code>generateHttpEndpoint.mtl</code></td>
+            <td><code>HTTPEndPoint</code></td>
+            <td><code>./configuration/&lt;name&gt;.yaml</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="repositories">Source Repositories</h2>
+      <ul>
+        <li><a href="https://github.com/daprtools/daprdesigner" target="_blank" rel="noopener">daprtools/daprdesigner</a> (<code>development</code> branch) &mdash; EMF/Ecore metamodel, edit, and editor plugins.</li>
+        <li><a href="https://github.com/daprtools/odesign" target="_blank" rel="noopener">daprtools/odesign</a> (<code>development</code> branch) &mdash; Sirius <code>.odesign</code> viewpoint, Acceleo generators, UI action, and p2 update site.</li>
+        <li><a href="https://github.com/daprtools/daprtools.github.io" target="_blank" rel="noopener">daprtools/daprtools.github.io</a> (<code>development</code> branch) &mdash; Initial Hugo documentation repository.</li>
+      </ul>
+
+      <h2 id="roadmap">Roadmap &amp; Contributing</h2>
+      <p>Planned areas for community contribution and expansion:</p>
+      <ul>
+        <li>Additional Dapr component presets and validation rules in the Sirius properties view.</li>
+        <li>Kubernetes / Helm manifest export alongside local <code>dapr-&lt;env&gt;.yaml</code> multi-app run files.</li>
+        <li>Expanded tutorials, sample <code>.daprdesigner</code> architectures, and automated CI builds for the p2 update site.</li>
+      </ul>
+      <p>Contributions are welcome via pull requests on the <a href="https://github.com/daprtools" target="_blank" rel="noopener">daprtools GitHub organization</a>.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Dapr Designer</strong> &bull; Created by <a href="https://github.com/rkvsraman" target="_blank" rel="noopener">RKVS Raman</a>.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/daprtools/daprdesigner" target="_blank" rel="noopener">Metamodel Repo</a>
+        <a href="https://github.com/daprtools/odesign" target="_blank" rel="noopener">Sirius &amp; Acceleo Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
