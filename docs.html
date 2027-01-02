@@ -95,6 +95,8 @@
         <li><strong>Drill Down by Double-Clicking:</strong> Double-click any group or resource block to open its dedicated diagram (for example, configuring apps, components, subscriptions, or resiliency policies in detail).</li>
         <li><strong>Configure Properties:</strong> Select any node to fill in its properties—such as App ID, directory path, provider type/version, <code>secretKeyRef</code> or <code>envRef</code> metadata, and scoped apps.</li>
         <li><strong>Export Dapr YAML:</strong> Right-click your Environment, App, Component, Subscription, Resiliency, or HTTP Endpoint element and choose the <strong>Generate</strong> action to export your YAML files.</li>
+        <li><strong>Generate deployable code:</strong> Use <a href="https://github.com/daprtools/odesign/blob/development/.agents/skills/dapr-designer-codegen/SKILL.md">AI Skill</a>  to turn a <code>.daprdesigner</code> visual architecture model (and any Dapr YAML files exported by Dapr Designer) into runnable, first-version service code for every modeled App, Actor, Jobs, and Workflow node.</li>
+
       </ol>
 
       <h2 id="yaml-reference">Exported YAML Guide</h2>
@@ -152,6 +154,7 @@
         <li><strong>Component Presets &amp; Validation:</strong> Built-in templates for popular Dapr providers and live diagram validation checks.</li>
         <li><strong>Kubernetes &amp; Helm Export:</strong> Direct generation of Kubernetes deployment manifests alongside local multi-app run files.</li>
         <li><strong>Sample Architectures:</strong> Ready-to-open <code>.daprdesigner</code> reference models for event-driven microservices and workflow apps.</li>
+        <li><strong>Extend Dapr Designer:</strong> Add support for Dapr Agents and other new Dapr services</li>
       </ul>
       <p>Found a bug or want to request a feature? Open an issue or pull request on the <a href="https://github.com/daprtools" target="_blank" rel="noopener">Dapr Tools GitHub organization</a>.</p>
     </article>
